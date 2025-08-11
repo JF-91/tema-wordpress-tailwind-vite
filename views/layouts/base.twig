@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html {{ site.language_attributes }}>
+    {% block head %}
+        {% include 'partials/head.twig' %}
+    {% endblock %}
+
+    <body class="{{ body_class }}">
+        {{ function('wp_body_open') }}
+        <a class="skip-link screen-reader-text" href="#content">{{ _e('Skip to content') }}</a>
+        <header class="head">
+            {% block header %}
+                <div class="wrapper container mx-auto px-4">
+                    <h1 class="hdr-logo text-xl font-bold text-white">
+                        <a class="hdr-logo-link" href="{{ site.url }}">{{ site.name }}</a>
+                    </h1>
+                    <nav id="nav-main" class="nav-main">
+                        {% include 'partials/menu.twig' with {
+                            items: menu.get_items
+                        } %}
+                    </nav>
+                    <!-- #nav -->
+                </div>
+            {% endblock %}
+        </header>
+
+        <section id="content" class="content-wrapper py-8">
+            {% if title %}
+                <h1 class="text-3xl font-bold text-center mb-8">{{ title }}</h1>
+            {% endif %}
+            <div class="wrapper container mx-auto px-4">
+                {% block content %}
+                    <p class="text-gray-600 text-center">Sorry, no content</p>
+                {% endblock %}
+            </div>
+        </section>
+
+        {% block footer %}
+            {% include 'partials/footer.twig' %}
+        {% endblock %}
+        {{ function('wp_footer') }}
+        {% do action('get_footer') %}
+    </body>
+</html>

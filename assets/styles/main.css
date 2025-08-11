@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
