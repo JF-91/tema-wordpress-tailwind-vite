@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "create-block/heroblock",
+	"name": "john/heroblock",
 	"version": "0.1.0",
 	"title": "Hero Block",
-	"category": "widgets",
+	"category": "john-blocks",
 	"icon": "smiley",
-	"description": "Example block scaffolded with Create Block tool.",
+	"description": "Custom hero block for John theme.",
 	"example": {},
 	"supports": {
 		"html": false
 	},
-	"textdomain": "heroblock",
+	"textdomain": "john",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
