@@ -1,0 +1,1 @@
+(()=>{"use strict";const o=window.wp.blocks,e=window.wp.i18n,r=window.wp.blockEditor,i=window.ReactJSXRuntime,c=JSON.parse('{"UU":"john/heroblock"}');(0,o.registerBlockType)(c.UU,{edit:function(){return(0,i.jsx)("p",{...(0,r.useBlockProps)(),children:(0,e.__)("Hero Block – hello from the editor!","heroblock")})}})})();

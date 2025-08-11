@@ -13,6 +13,12 @@
     "build": "vite build",
     "build:watch": "vite build --watch",
     "preview": "vite preview",
+    "blocks:build": "wp-scripts build --webpack-src-dir=blocks --output-path=blocks-build",
+    "blocks:start": "wp-scripts start --webpack-src-dir=blocks --output-path=blocks-build",
+    "blocks:watch": "wp-scripts start --webpack-src-dir=blocks --output-path=blocks-build",
+    "build:all": "npm run build && npm run blocks:build",
+    "build:prod": "npm run build:all",
+    "dev:all": "concurrently \"npm run dev\" \"npm run blocks:watch\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -32,7 +38,9 @@
     "@tailwindcss/postcss": "^4.1.11",
     "@tailwindcss/typography": "^0.5.16",
     "@vitejs/plugin-legacy": "^7.2.1",
+    "@wordpress/scripts": "^30.21.0",
     "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.11",
     "tailwindcss-cli": "^0.1.2",
